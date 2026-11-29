@@ -187,6 +187,10 @@ were rerun locally with the same scikit-learn, NumPy, SciPy and pandas versions;
   as the body shape; in Fig. 8 the seven habitus measures are labelled "body size, positioning, scan extent" and open
   markers "CI not above 0.5" (no plotted value changed); the licence note keeps the non-commercial licences of
   Duke-Breast-Cancer-MRI and NSCLC-Radiomics. The audit tool is unchanged.
+- **1.3.0** (29 November 2026; archived on Zenodo, https://doi.org/10.5281/zenodo.24247266 resolves to the latest
+  version): check R30 (plan 7s, written on 28 November 2026 before the run and committed with its results) in
+  `results/17_refit_transfer/`: the four TCGA lung probes refitted on 1,000 class-stratified bootstrap samples of the
+  TCGA patients and scored on CPTAC lung and NSCLC Radiogenomics. The audit tool is unchanged.
 
 ## Data and licences
 
