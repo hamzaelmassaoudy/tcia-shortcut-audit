@@ -1,0 +1,15 @@
+{
+ "check": "R30",
+ "plan": "protocol/analysis_plan_7s.md",
+ "plan_sha256": "983f29295906bcb45ced4cbca301653c52d1b8b9a30dc48c54a9bbfd2240a3ec",
+ "script_sha256": "136f1cdc222fe6ad747f341946f28aedd4144a144c57d7a50e0dcc4cddb51179",
+ "replicates": 1000,
+ "seed": 2026,
+ "start_utc": "2026-11-28T14:10:17.180176+00:00",
+ "end_utc": "2026-11-28T14:11:03.388440+00:00",
+ "python": "3.12.10",
+ "numpy": "2.4.2",
+ "scipy": "1.14.1",
+ "sklearn": "1.5.2",
+ "pandas": "2.2.3"
+}

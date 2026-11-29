@@ -3,7 +3,7 @@
 87e7d9d247cfa47bc3da2527042160c6  .zenodo.json
 463895cfe77176740fa39d77ba564254  CITATION.cff
 e92fc9f3cb578dc8de07124bd78a0405  LICENSE
-980f5afadd0d019e5f2264a11de2d91a  README.md
+fcf4ac4f6d1ec46641016f265e3e53d9  README.md
 db019ff59b8ac40a0647d6a33f11275f  SANITIZATION.md
 dabe801abd2ad7a02f63a5e61a19c5e4  environment/requirements.txt
 77645da47f15179d25d08dbcaa629ef5  figures/make_figures.py
@@ -74,6 +74,7 @@ ad89e48e0995bb97bc631c705809c615  protocol/analysis_plan_7l.md
 1bca158fff2ba5deb930764ea6ae50ec  protocol/analysis_plan_7p.md
 35a5c2e1e9685a081074481836a9697b  protocol/analysis_plan_7q.md
 d6585780c5c09301b912144d124c4398  protocol/analysis_plan_7r.md
+32a492e5e7437a95d4eb3e4eec9aed73  protocol/analysis_plan_7s.md
 f808bb7733f8a4d1c5a96ff62c41e158  results/01_inventory/candidates_missing.csv
 d339e586351a7d09a5a0aa89c4ecd4cf  results/01_inventory/collection_overlap.csv
 78ed7931f1f0dd1c17326a794192d43e  results/01_inventory/collections_inventory.csv
@@ -6833,6 +6834,10 @@ f44d1f4e3cc46fff4bace572f5c89f5f  results/16_strength_checks/run.log
 27d9380b300437f4e3ad843403bf416d  results/16_strength_checks/run_manifest.json
 03b2c4c039b1fd901d97196b3c07dc86  results/16_strength_checks/run_manifest_r28_r29.json
 a293dd3ca251b3d6f24f457c76bb6209  results/16_strength_checks/run_r28_r29.log
+9184a79931e76a762c2701b9bba0d258  results/17_refit_transfer/r30_refit_transfer.csv
+40dfa942299dbdb5b2800bf8d755b3ec  results/17_refit_transfer/r30_refit_transfer.py
+208f4059a23307e340f45215ecc71739  results/17_refit_transfer/r30_replicates.csv.gz
+b78ec302f3e42d0d921c3f64178b6130  results/17_refit_transfer/run_record.json
 bc4e80b9bc4ffb1bdf78370e103ad432  tool/README.md
 e0dceb07e061edc157e43b965095c174  tool/requirements.txt
 d615b9277d6c91dc9fa39f7884b3e68f  tool/tcia_shortcut_audit.py

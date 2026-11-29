@@ -19,8 +19,8 @@ body masking and the limits of external validation*.
 | External cohorts | CPTAC lung, NSCLC Radiogenomics, NSCLC-Radiomics, Lung-PET-CT-Dx (lung); C4KC-KiTS (kidney) |
 | Image models | Frozen CT foundation models CT-FM (revision `527b0d1c`) and Merlin (revision `66dd0758`) with linear probes; a 3D ResNet-18 (MONAI 1.6.1) trained from scratch |
 | Segmentation | TotalSegmentator 2.10.0 (lungs and lung nodules), body masks from a fixed threshold rule |
-| Analysis plans | `protocol/analysis_plan.md` and sections 7l–7p, each dated before its real-label run |
-| Post hoc checks | R1–R24 (`results/12_review_checks/` to `results/15_source_checks/`) and experiments G1–G4 |
+| Analysis plans | `protocol/analysis_plan.md` and sections 7l–7s, each dated before its real-label run |
+| Post hoc checks | R1–R30 (`results/12_review_checks/` to `results/17_refit_transfer/`) and experiments G1–G4 |
 | Tool | `tool/tcia_shortcut_audit.py`, version 1.0.1 |
 | Compute | Google Colab (CPU; A100 and L4 GPUs for the image notebooks); post hoc checks on a local CPU |
 | Integrity | `MANIFEST.md5` for every tracked file; `run_manifest.json` with package versions and output checksums in each run folder |
@@ -81,6 +81,7 @@ not flagged is not shown to be free of shortcuts.
 | `results/*/cache/api/` | Saved replies of the TCIA interface |
 | `results/12_image_experiments/` | Notebook 12 (plan 7o, G1–G3; post hoc): lungs-only and tumour-only probes, habitus and positioning measures, habitus model and background-only probe with the measures removed, probes at harmonized geometry; rehearsal and real runs with run records; `cache/` holds the per-scan records, quality-control pictures and the embeddings of the new inputs; `posthoc_habitus_medians.py` adds medians by class (descriptive, written after the results were seen) |
 | `results/13_cnn/` | Notebook 13 (plan 7o, G4; post hoc): 3D ResNet-18 trained from scratch on the harmonized volumes; rehearsal and real runs with run records; `checkpoints/` holds the predictions of each of the 48 trainings; `posthoc_background_minus_full.py` adds the paired difference between the two inputs (descriptive, written after the results were seen) |
+| `results/17_refit_transfer/` | Post hoc check R30 (plan `protocol/analysis_plan_7s.md`, written on 28 Nov 2026 before the run and committed together with its results): the four TCGA lung probes refitted on 1,000 class-stratified bootstrap samples of the 104 TCGA patients and scored on CPTAC lung and NSCLC Radiogenomics, the two targets whose embeddings are stored here; reads saved embeddings only, with a run record |
 | `results/16_strength_checks/` | Post hoc checks R25–R29 (plans `protocol/analysis_plan_7q.md` and `7r.md`, written before they were run): whether each external cohort was large enough to detect a transfer of the CPTAC size, agreement of the metadata screen with the image flags, the crossed-assembly check in numbers, the between-cohort AUC of the fixed probes and flag decisions at other thresholds; read saved result files only, with run records |
 | `results/15_source_checks/` | Post hoc checks R22–R24 on the experiments of plan 7o (differences with confidence intervals, every Step 4 model within contributing site, a placebo for the habitus measures), fixed in `protocol/analysis_plan_7p.md` before they were run; rehearsal and real runs with run records |
 | `results/14_screen_checks/` | Post hoc checks R19 (contributing country and the CPTAC transfer), R20 (positive control of the metadata screen: 1680 synthetic tasks) and R21 (mask coverage by class), fixed in `protocol/analysis_plan_7m.md` and `analysis_plan_7n.md` before they were run |
@@ -91,6 +92,7 @@ not flagged is not shown to be free of shortcuts.
 | `protocol/analysis_plan_7l.md` | Plan section 7l (checks R17 and R18), written on 6 Nov 2026 before they were run |
 | `protocol/analysis_plan_7m.md`, `analysis_plan_7n.md` | Plan sections 7m and 7n (checks R19–R21), written on 7 Nov 2026 before they were run |
 | `protocol/analysis_plan_7p.md` | Plan section 7p (checks R22–R24), written on 13 Nov 2026 before they were run |
+| `protocol/analysis_plan_7s.md` | Plan section 7s (check R30), written on 28 Nov 2026 before it was run; not committed before the run |
 | `protocol/analysis_plan_7o.md` | Plan section 7o (image experiments G1–G4, notebooks 12 and 13), written on 7 Nov 2026 before any of their images, masks or embeddings existed |
 | `figures/make_figures.py` | Rebuilds all figures from `results/`, after checking each input against its run record |
 | `environment/requirements.txt` | Package versions of the recorded runs |
@@ -121,6 +123,8 @@ not flagged is not shown to be free of shortcuts.
      cd ../15_source_checks
      python r22_r24_source_checks.py rehearsal     # checks R22-R24, labels permuted within each cohort
      python r22_r24_source_checks.py real          # about 2 min
+     cd ../17_refit_transfer
+     python r30_refit_transfer.py                  # check R30: refitted external transfer, about 1 min
      ```
      `review_lib.py` (R1–R9) and `review_lib2.py` (R10–R16) execute the model code of notebook 05 verbatim, so these
      checks use the study's own functions.
