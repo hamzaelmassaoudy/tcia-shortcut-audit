@@ -13,7 +13,7 @@ body masking and the limits of external validation*.
 
 | Item | Details |
 |---|---|
-| Status | Manuscript in preparation for journal submission; this repository is its release snapshot |
+| Status | Manuscript submitted to a journal; preprint submitted to medRxiv (the link will be added here once it is posted) |
 | Data | The Cancer Imaging Archive (TCIA), series metadata retrieved on 28 Oct 2026: 33 collections, 63,468 series |
 | Tasks | 26 patient-level classification tasks (19 CT, 7 MRI), 2,775 patients |
 | External cohorts | CPTAC lung, NSCLC Radiogenomics, NSCLC-Radiomics, Lung-PET-CT-Dx (lung); C4KC-KiTS (kidney) |
@@ -198,4 +198,4 @@ were rerun locally with the same scikit-learn, NumPy, SciPy and pandas versions;
   Genomic Data Commons, the collections' clinical files and the KiTS19 clinical file.
 - **Code:** MIT licence (`LICENSE`).
 - **Derived data** (tables, results, embeddings): CC BY 4.0. Please also cite the TCIA collections you use.
-- **Citation:** see `CITATION.cff`. Each GitHub release is archived on Zenodo: all versions, https://doi.org/10.5281/zenodo.24247266; version 1.1.0, https://doi.org/10.5281/zenodo.24247267. The paper's reference will be added when it is published.
+- **Citation:** see `CITATION.cff`. Each GitHub release is archived on Zenodo: all versions, https://doi.org/10.5281/zenodo.24247266; version 1.3.0, https://doi.org/10.5281/zenodo.24640128. The paper's reference will be added when it is published.
